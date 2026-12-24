@@ -4,18 +4,20 @@ Status: implementation in progress. Windows is not supported until automated che
 
 ## Target user experience
 
-Target: Windows 10 + Google Chrome + the **ChatGPT desktop app for Windows**.
+Target: Windows 10 + Google Chrome + ChatGPT.
 
-Important distinction:
+There are two distinct ChatGPT integration paths; do not assume a local STDIO MCP server can simply be added in ChatGPT:
 
-- ChatGPT desktop app supports local STDIO MCP servers configured under Settings → MCP servers.
-- ChatGPT in a normal web browser does not read the local Codex/MCP configuration. A web-only connection requires a remote HTTPS MCP endpoint or a supported Secure MCP Tunnel.
-- Therefore this port should first target the Windows ChatGPT desktop app and local STDIO. Do not make a public server or expose the user's browser to the internet just to connect ChatGPT.
+1. **ChatGPT custom MCP connection (web; usable from desktop/web conversations when account/workspace permits):** ChatGPT connects to a remote HTTPS MCP endpoint or a supported Secure MCP Tunnel. It does not directly connect to an arbitrary localhost MCP server. This requires account/workspace feature access and appropriate permissions.
+2. **Desktop-only local MCP plugin:** ChatGPT Desktop can run local MCP apps packaged as plugins. OpenAI's published submission guidance says local MCP submissions are limited to approved partners and require approval/allowlisting. This is not the same as editing a local MCP config file.
+
+For this project, the practical development path is to make the Windows MCP server work locally first, then evaluate a supported Secure MCP Tunnel for ChatGPT connection if the user's account exposes it. Do not promise a direct local ChatGPT connection until the account UI and integration path are verified. Do not expose the browser-control service publicly without authentication and explicit security review.
 
 References:
-- ChatGPT MCP setup: https://learn.chatgpt.com/docs/extend/mcp
-- ChatGPT for Windows: https://learn.chatgpt.com/docs/app/windows
-- Custom MCP servers in ChatGPT web: https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+- ChatGPT custom MCP connections: https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+- Secure MCP Tunnels: https://developers.openai.com/api/docs/guides/secure-mcp-tunnels
+- Desktop-only local MCP plugin submission: https://developers.openai.com/plugins/deploy/desktop-only
+- Plugins in ChatGPT: https://help.openai.com/en/articles/20001256-plugins-in-chatgpt
 
 ## Current macOS-specific implementation
 
