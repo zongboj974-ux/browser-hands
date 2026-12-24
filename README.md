@@ -173,7 +173,7 @@ Give `file_upload` the absolute path of the file on your machine.
 
 To save you time, here is what Browser Hands does not cover today:
 
-- **Windows and WSL** are not supported. Linux is experimental.
+- **Windows and WSL** are not supported yet. A Windows port is being developed on the `windows-support` branch; see [Windows port plan](docs/WINDOWS_PORT.md). Linux is experimental.
 - **Brave, Edge, Vivaldi** are not tested. Google Chrome 116+ is the target; Arc on macOS is supported (see below).
 - **Locked-down Chrome** where Developer mode is disabled by policy: the extension is loaded unpacked, so it needs Developer mode.
 - **CAPTCHAs and anti-bot checks** are not solved or bypassed. The agent pauses and asks you.
